@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mi Monita Preciosa 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', cursive;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 650px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.3em;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .heart {
+      font-size: 3em;
+      animation: pulse 1.5s infinite;
+    }
+
+    button {
+      background: #fff;
+      color: #ff3d6f;
+      border: none;
+      padding: 15px 32px;
+      border-radius: 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #ffe1e8;
+    }
+
+    #respuesta {
+      min-height: 40px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Corazones flotando */
+    .floating-heart {
+      position: absolute;
+      color: rgba(255,255,255,0.75);
+      font-size: 25px;
+      animation: floatUp 8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      from {
+        bottom: -50px;
+        opacity: 1;
+      }
+      to {
+        bottom: 110%;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>💖 Mi Monita Preciosa 💖</h1>
+
+    <p>
+      Desde que llegaste a mi vida todo es más bonito, mi monita preciosa.  
+      Cada sonrisa tuya es mi lugar favorito y cada momento contigo
+      es un recuerdo que quiero guardar para siempre.
+    </p>
+
+    <p>
+      ¿Aceptas tener nuestra cita de San Valentín conmigo? 🌹✨
+    </p>
+
+    <p>
+      Y por si fuera poco… 😌✨  
+      tienes invitación al spot totalmente gratis esta noche 💋🔥
+    </p>
+
+    <div class="heart">❤️</div>
+
+    <br>
+
+    <button onclick="mostrarMensaje()">Sí, mi amor 💕</button>
+
+    <p id="respuesta"></p>
+  </div>
+
+<script>
+  function mostrarMensaje() {
+    document.getElementById("respuesta").innerHTML =
+      "Sabía que dirías que sí 😍💘 Te amo, mi monita preciosa ❤️✨<br>Y recuerda… tu invitación al spot es totalmente gratis 😏🔥";
+  }
+
+  // Generar corazones flotando
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "floating-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 5 + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 8000);
+  }, 400);
+</script>
+
+</body>
+</html>
